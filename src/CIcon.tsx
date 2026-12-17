@@ -118,7 +118,7 @@ export const CIcon = forwardRef<SVGSVGElement, CIconProps>(
     }, [change])
 
     const iconCode = useMemo(() => {
-      return Array.isArray(code) ? code[1] || code[0] : code
+      return Array.isArray(code) ? code[1] || code[0] : (code ?? '')
     }, [change])
 
     const scale = (() => {
