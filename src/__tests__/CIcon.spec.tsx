@@ -9,6 +9,16 @@ describe('CIcon', () => {
     expect(container.firstChild).toHaveClass('icon')
   })
 
+  it('renders no text in the svg for an icon missing from icons', () => {
+    const { container } = render(<CIcon icon="cil-missing" />)
+    expect(container.querySelector('svg')?.innerHTML).toBe('')
+  })
+
+  it('renders no text in the svg without an icon', () => {
+    const { container } = render(<CIcon />)
+    expect(container.querySelector('svg')?.innerHTML).toBe('')
+  })
+
   it('renders svg with size', () => {
     const { container } = render(<CIcon size="xl" />)
     expect(container.firstChild).toHaveClass('icon-xl')
