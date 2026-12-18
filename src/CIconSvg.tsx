@@ -34,7 +34,7 @@ export interface CIconSvgProps extends Omit<HTMLAttributes<SVGSVGElement>, 'cont
     | '8xl'
     | '9xl'
   /**
-   * Title tag content.
+   * Title tag content, also set as the svg's `aria-label` unless the svg has its own. An svg named by no `title`, `aria-label` or `aria-labelledby`, on the component or on the svg, gets `aria-hidden="true"`; an `aria-hidden` you pass on either wins.
    */
   title?: string
   /**
@@ -60,19 +60,33 @@ export const CIconSvg = forwardRef<SVGSVGElement, CIconSvgProps>(
       <>
         {Children.map(children, (child) => {
           if (React.isValidElement(child)) {
-            return React.cloneElement(child as React.ReactElement<any>, {
-              'aria-hidden': true,
-              className: _className,
-              focusable: 'false',
-              ref: ref,
-              role: 'img',
-              ...rest,
-            })
+            const childProps = child.props as { [key: string]: any }
+            const named =
+              title ||
+              rest['aria-label'] ||
+              rest['aria-labelledby'] ||
+              childProps['aria-label'] ||
+              childProps['aria-labelledby']
+
+            return React.cloneElement(
+              child as React.ReactElement<any>,
+              {
+                ...(!named && childProps['aria-hidden'] === undefined && { 'aria-hidden': true }),
+                ...(title && !childProps['aria-label'] && { 'aria-label': title }),
+                className: _className,
+                focusable: 'false',
+                ref: ref,
+                role: 'img',
+                ...rest,
+              },
+              ...(title && childProps.children
+                ? [<title>{title}</title>, childProps.children]
+                : []),
+            )
           }
 
           return
         })}
-        {title && <span className="visually-hidden">{title}</span>}
       </>
     )
   },
