@@ -58,7 +58,7 @@ export interface CIconProps extends Omit<HTMLAttributes<SVGSVGElement>, 'content
    */
   viewBox?: string
   /**
-   * Title tag content.
+   * Title tag content, also set as the svg's `aria-label`.
    */
   title?: string
   /**
@@ -102,7 +102,11 @@ export const CIcon = forwardRef<SVGSVGElement, CIconProps>(
 
     useMemo(() => setChange(change + 1), [_icon, JSON.stringify(_icon)])
 
-    const titleCode = title ? `<title>${title}</title>` : ''
+    const titleCode = title
+      ? `<title>${title.replace(/[&<]/g, (character) => `&#${character.charCodeAt(0)};`)}</title>`
+      : ''
+
+    const ariaHidden = title || rest['aria-label'] || rest['aria-labelledby'] ? undefined : true
 
     const code = useMemo(() => {
       const iconName =
@@ -140,37 +144,35 @@ export const CIcon = forwardRef<SVGSVGElement, CIconProps>(
           className,
         )
 
-    return (
-      <>
-        {use ? (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className={_className}
-            {...(height && { height: height })}
-            {...(width && { width: width })}
-            role="img"
-            aria-hidden="true"
-            {...rest}
-            ref={ref}
-          >
-            <use href={use}></use>
-          </svg>
-        ) : (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox={viewBox}
-            className={_className}
-            {...(height && { height: height })}
-            {...(width && { width: width })}
-            role="img"
-            aria-hidden="true"
-            dangerouslySetInnerHTML={{ __html: titleCode + iconCode }}
-            {...rest}
-            ref={ref}
-          />
-        )}
-        {title && <span className="visually-hidden">{title}</span>}
-      </>
+    return use ? (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className={_className}
+        {...(height && { height: height })}
+        {...(width && { width: width })}
+        role="img"
+        aria-hidden={ariaHidden}
+        aria-label={title || undefined}
+        {...rest}
+        ref={ref}
+      >
+        {title && <title>{title}</title>}
+        <use href={use}></use>
+      </svg>
+    ) : (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox={viewBox}
+        className={_className}
+        {...(height && { height: height })}
+        {...(width && { width: width })}
+        role="img"
+        aria-hidden={ariaHidden}
+        aria-label={title || undefined}
+        dangerouslySetInnerHTML={{ __html: titleCode + iconCode }}
+        {...rest}
+        ref={ref}
+      />
     )
   },
 )
