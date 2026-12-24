@@ -37,7 +37,7 @@
     "test:update": "jest --coverage --updateSnapshot"
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^26.0.3",
+    "@rollup/plugin-commonjs": "^29.1.2",
     "@rollup/plugin-node-resolve": "^15.3.1",
     "@rollup/plugin-typescript": "^11.1.6",
     "@testing-library/jest-dom": "^6.10.0",
