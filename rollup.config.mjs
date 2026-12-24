@@ -41,7 +41,7 @@ export default {
       tsconfig: './tsconfig.json',
     }),
     commonjs({
-      include: ['../../node_modules/**'],
+      include: ['node_modules/**', '../../node_modules/**'],
     }),
   ],
 }
