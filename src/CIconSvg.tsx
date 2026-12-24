@@ -1,6 +1,7 @@
 import React, { Children, HTMLAttributes, forwardRef } from 'react'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
+/** @internal */
 import './CIcon.css'
 
 export interface CIconSvgProps extends Omit<HTMLAttributes<SVGSVGElement>, 'content'> {
