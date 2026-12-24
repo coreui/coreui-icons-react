@@ -9,6 +9,7 @@
     "allowJs": false,
     "declaration": true,
     "declarationDir": "dist",
+    "stripInternal": true,
     "rootDir": "src",
     "ignoreDeprecations": "6.0",
     "noUncheckedSideEffectImports": false,
